@@ -25,7 +25,7 @@ export class ItemPileAttributeEditor extends FormApplication {
         const promise = new Promise(_resolve => {
             resolve = _resolve;
         });
-        return [promise, new ItemPileAttributeEditor(pileAttributes, resolve).render(true)]
+        return [promise, new ItemPileAttributeEditor(foundry.utils.duplicate(pileAttributes), resolve).render(true)]
     }
 
     async getData(options) {
@@ -81,6 +81,13 @@ export class ItemPileAttributeEditor extends FormApplication {
             this.resolve(newSettings);
         }
 
+    }
+
+    async close(...args){
+        if(this.resolve){
+            this.resolve()
+        }
+        return super.close(...args)
     }
 
 }
