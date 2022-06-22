@@ -2,15 +2,15 @@ import { TJSDialog } from '@typhonjs-fvtt/runtime/svelte/application';
 import ItemFiltersShell from './item-filters-editor.svelte';
 
 export default class ItemFiltersEditor extends TJSDialog {
-
-  constructor(data = false, options, dialogData = {}) {
+  
+  constructor(item, options, dialogData = {}) {
     super({
       ...dialogData,
       title: "ITEM-PILES.Applications.FilterEditor.Title",
       content: {
         class: ItemFiltersShell,
         props: {
-          itemFilters: data
+          item
         }
       },
       buttons: {
@@ -38,11 +38,11 @@ export default class ItemFiltersEditor extends TJSDialog {
       ...options
     });
   }
-
-  static async show(data = false, options = {}, dialogData = {}) {
+  
+  static async show(item, options = {}, dialogData = {}) {
     return new Promise((resolve) => {
       options.resolve = resolve;
-      new this(data, options, dialogData).render(true, { focus: true });
+      new this(item, options, dialogData).render(true, { focus: true });
     })
   }
 }
